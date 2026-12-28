@@ -440,8 +440,8 @@ const MAIN_SLIDES = [
       <div style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:#00d09c; text-transform:uppercase;">
         UDGAM ’27 · Product Management Expedition (PMx) · Round 1
       </div>
-      <div style="font-size:11px; color:#94a3b8; font-weight:600;">
-        Case Partner: Groww · Regulatory Scope: Direct EOP / SEBI-Aligned
+      <div style="font-size:11px; color:#cbd5e1; font-weight:600;">
+        Team: <strong style="color:#ffffff;">bindshubham810</strong> &nbsp;·&nbsp; Member: <strong style="color:#ffffff;">Shubham Bind</strong> &nbsp;|&nbsp; Case Partner: Groww
       </div>
     </div>
 
@@ -449,18 +449,29 @@ const MAIN_SLIDES = [
       <div style="font-size:12px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:10px;">
         Goal-First Investing with AI: From First Salary to First Big Goal
       </div>
-      <h1 style="font-size:52px; font-weight:800; letter-spacing:-1.2px; line-height:1.05; margin-bottom:16px;">
+      <h1 style="font-size:52px; font-weight:800; letter-spacing:-1.2px; line-height:1.05; margin-bottom:14px;">
         Groww <span style="color:#00d09c;">GoalPilot</span>
       </h1>
-      <p style="font-size:18px; color:#cbd5e1; max-width:940px; line-height:1.45; font-weight:400; margin-bottom:28px;">
+      <p style="font-size:17.5px; color:#cbd5e1; max-width:940px; line-height:1.45; font-weight:400; margin-bottom:22px;">
         An AI-orchestrated, deterministic glidepath engine built for India’s 21–28 first-time earners pursuing concrete <strong style="color:#ffffff;">6–36 month life goals</strong>—protecting purchase deadlines across market crashes, rallies, inflation shocks, and income volatility.
       </p>
 
-      <div style="border-left:3px solid #00d09c; padding:10px 18px; background:rgba(255,255,255,0.04); max-width:960px; margin-bottom:32px;">
+      <div style="border-left:3px solid #00d09c; padding:10px 18px; background:rgba(255,255,255,0.04); max-width:980px; margin-bottom:18px;">
         <div style="font-size:10px; font-weight:700; letter-spacing:1px; color:#00d09c; text-transform:uppercase; margin-bottom:4px;">Core Thesis</div>
-        <div style="font-size:13.5px; color:#f1f5f9; line-height:1.45;">
+        <div style="font-size:13.2px; color:#f1f5f9; line-height:1.45;">
           Young Indians don’t wake up wanting a “short-duration debt fund.” They want a bike, a camera, or a rental deposit on an exact date. GoalPilot turns Groww from a product shelf into an explainable co-pilot—combining deterministic math, GR-1’s 20+ language voice layer, 0%-commission Direct plans, and 1-tap consent.
         </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; background:rgba(0,208,156,0.10); border:1px solid rgba(0,208,156,0.35); border-radius:4px; padding:9px 16px; margin-bottom:22px;">
+        <div style="font-size:12px; color:#e2e8f0;">
+          <strong style="color:#00d09c;">Team Name:</strong> bindshubham810 &nbsp;&nbsp;|&nbsp;&nbsp;
+          <strong style="color:#00d09c;">Team Member:</strong> Shubham Bind &nbsp;&nbsp;|&nbsp;&nbsp;
+          <strong style="color:#00d09c;">Scope:</strong> Direct EOP / SEBI-Aligned
+        </div>
+        <a href="https://shubham810b.github.io/groww-goalpilot/" style="background:#00d09c; color:#052e23; padding:5px 12px; border-radius:3px; font-weight:800; font-size:11px; text-decoration:none; white-space:nowrap;">
+          Live Prototype (No Login): https://shubham810b.github.io/groww-goalpilot/
+        </a>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid rgba(255,255,255,0.16); border-bottom:1px solid rgba(255,255,255,0.16);">
@@ -1221,10 +1232,13 @@ const APPENDIX_SLIDES = [
   <div class="slide">
     <div class="hdr appx-hdr">
       <div>
-        <div class="kicker">Appendix A1 · Detailed Financial Modeling</div>
-        <div class="title">Aarav (23, Indore) Lump-Sum vs. SIP Breakdown, Compounding Sensitivity &amp; 10,000-Path Simulation</div>
+        <div class="kicker">Appendix A1 · Detailed Financial Modeling · Team: bindshubham810 (Shubham Bind)</div>
+        <div class="title">Aarav (23, Indore) Lump-Sum vs. SIP Breakdown &amp; 10,000-Path Simulation</div>
       </div>
-      <div class="hdr-meta">Seed: 20261228 · Reproducible JS Model<br/>Principal: ₹40k + 24×₹3k = ₹1.12L</div>
+      <div class="hdr-meta">
+        Team: <strong>bindshubham810</strong> · Member: <strong>Shubham Bind</strong><br/>
+        Demo: <a href="https://shubham810b.github.io/groww-goalpilot/" style="color:#008a64; font-weight:700; text-decoration:none;">https://shubham810b.github.io/groww-goalpilot/</a>
+      </div>
     </div>
     <div class="body">
       <div class="grid g-2">
