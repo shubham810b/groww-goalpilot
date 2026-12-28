@@ -3,367 +3,703 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Groww GoalPilot — Interactive AI Co-Pilot Prototype (UDGAM '27 PMx)</title>
+  <title>Groww GoalPilot — Intelligent Flow AI Co-Pilot (UDGAM '27 PMx)</title>
   <style>
     :root {
-      --g-mint: #00d09c;
-      --g-mint-dark: #00a87e;
-      --g-mint-soft: #e6fbf5;
-      --g-navy: #121826;
-      --g-slate: #475569;
-      --g-muted: #64748b;
-      --g-bg: #f4f7fa;
-      --g-card: #ffffff;
-      --g-border: #e2e8f0;
-      --g-blue: #2563eb;
-      --g-amber: #d97706;
-      --g-amber-soft: #fef3c7;
-      --g-red: #dc2626;
-      --g-red-soft: #fee2e2;
-      --g-purple: #7c3aed;
+      --bg-outer-1: #93aab8;
+      --bg-outer-2: #b9cad4;
+      --bg-outer-3: #6c8391;
+      --glass-shell: rgba(236, 243, 247, 0.56);
+      --glass-card: rgba(255, 255, 255, 0.62);
+      --glass-card-strong: rgba(255, 255, 255, 0.80);
+      --glass-dark: rgba(13, 28, 36, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-border-subtle: rgba(15, 23, 42, 0.09);
+      --ink: #111c26;
+      --ink-soft: #3c4f5e;
+      --ink-muted: #5a7080;
+      --glow-mint: #5efce8;
+      --mint: #00b88f;
+      --mint-deep: #007a5e;
+      --cyan-halo: rgba(94, 252, 232, 0.52);
+      --blue: #2563eb;
+      --amber: #d97706;
+      --crimson: #c82333;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--g-bg);
-      color: var(--g-navy);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(226, 237, 243, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 82% 88%, rgba(56, 98, 108, 0.55) 0%, transparent 50%),
+        linear-gradient(135deg, #9fb4c2 0%, #c6d4dc 42%, #7f97a6 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 18px 40px;
       line-height: 1.45;
     }
-    header {
-      background: linear-gradient(120deg, #0b1324 0%, #13223b 65%, #064e3b 100%);
-      color: #fff;
-      padding: 16px 28px;
+
+    /* Main Floating Frosted Glass Window */
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      background: var(--glass-shell);
+      backdrop-filter: blur(26px) saturate(135%);
+      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 26px;
+      box-shadow:
+        0 34px 80px rgba(15, 32, 44, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Hero Stage with Flowing Sculptural Curves (Matching Reference Aesthetic) */
+    .hero-stage {
+      position: relative;
+      padding: 18px 32px 26px;
+      min-height: 335px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      background:
+        radial-gradient(ellipse at 25% 18%, rgba(74, 98, 114, 0.85) 0%, rgba(108, 132, 148, 0.72) 52%, rgba(168, 188, 200, 0.65) 100%);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-waves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Minimal Glass Navbar */
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      border-bottom: 3px solid var(--g-mint);
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo-mark {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, #00d09c 0%, #3b82f6 100%);
-      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #0b1324;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #ffffff;
+      text-shadow: 0 1px 8px rgba(15, 28, 38, 0.28);
     }
-    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
-    .brand p { font-size: 12px; color: #cbd5e1; }
-    .hdr-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .pill-toggle {
-      display: inline-flex; background: rgba(255,255,255,0.1); border-radius: 999px; padding: 3px;
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      color: #0e222b;
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 14px;
+      box-shadow: 0 0 14px rgba(94, 252, 232, 0.55);
     }
-    .pill-toggle button {
-      border: 0; background: transparent; color: #cbd5e1; padding: 6px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 12.5px;
+      font-weight: 500;
     }
-    .pill-toggle button.active { background: var(--g-mint); color: #06281e; }
-    .badge-public {
-      background: rgba(0, 208, 156, 0.18); border: 1px solid rgba(0, 208, 156, 0.5);
-      color: #6ee7b7; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      text-shadow: 0 1px 4px rgba(12, 24, 34, 0.25);
+      transition: 0.15s;
     }
-    .container {
-      max-width: 1280px; margin: 22px auto; padding: 0 20px;
-      display: grid; grid-template-columns: 390px 1fr; gap: 24px; align-items: start;
-    }
-    @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
+    .nav-links a:hover { color: var(--glow-mint); }
 
-    /* Mobile Phone Mockup */
-    .phone-wrap {
-      background: #0f172a; border-radius: 38px; padding: 14px;
-      box-shadow: 0 24px 48px rgba(15,23,42,0.22); border: 3px solid #334155;
-      position: sticky; top: 18px;
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .phone-notch {
-      width: 120px; height: 18px; background: #0f172a; border-radius: 0 0 14px 14px;
-      margin: -2px auto 8px; position: relative; z-index: 2;
+    .glass-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      color: #0f222d;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
     }
-    .phone-screen {
-      background: #f8fafc; border-radius: 26px; overflow: hidden;
-      min-height: 690px; display: flex; flex-direction: column;
+    .lang-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-pill button {
+      border: 0; background: transparent; color: #102530;
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .lang-pill button.active {
+      background: #101b24; color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    .obsidian-btn {
+      background: #121c24;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(10, 20, 28, 0.28);
+      transition: 0.18s;
+    }
+    .obsidian-btn:hover { background: #1c2c38; transform: translateY(-1px); }
+    .dot-pulse {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--glow-mint);
+      box-shadow: 0 0 8px var(--glow-mint);
+    }
+
+    /* Hero Centerpiece */
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 680px;
+      margin: 26px auto 12px;
+    }
+    .hero-center h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.9px;
+      color: #ffffff;
+      text-shadow: 0 2px 22px rgba(14, 30, 40, 0.28);
+      margin-bottom: 8px;
+    }
+    .hero-center p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 10px rgba(14, 30, 40, 0.28);
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    /* Luminous Mint/Cyan Glow CTA (Matching Reference Center CTA) */
+    .glow-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(190, 255, 246, 0.95);
+      background: linear-gradient(135deg, rgba(114, 242, 224, 0.42), rgba(75, 210, 195, 0.28));
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow:
+        0 0 28px var(--cyan-halo),
+        0 8px 24px rgba(13, 42, 46, 0.22),
+        inset 0 0 14px rgba(255, 255, 255, 0.45);
+      transition: 0.2s;
+      text-shadow: 0 1px 6px rgba(10, 35, 38, 0.35);
+    }
+    .glow-cta:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 0 38px rgba(94, 252, 232, 0.78), inset 0 0 16px rgba(255,255,255,0.6);
+    }
+
+    /* Bottom Hero Row: Translucent Dark HUD Telemetry + Persona Quick Pills */
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .hud-glass {
+      background: rgba(14, 34, 42, 0.68);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      border-radius: 16px;
+      padding: 11px 16px;
+      color: #e6f7f4;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 14px 32px rgba(9, 22, 28, 0.26);
+    }
+    .hud-bars {
+      display: flex; align-items: flex-end; gap: 4px; height: 34px;
+    }
+    .hud-bar {
+      width: 6px; border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, #6efce8 0%, #00a884 100%);
+      box-shadow: 0 0 8px rgba(94, 252, 232, 0.45);
+    }
+    .hud-meta .t { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.7px; color: #99d8cf; font-weight: 700; }
+    .hud-meta .v { font-size: 18px; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .hud-meta .s { font-size: 10.5px; color: #a7f3d0; }
+
+    .persona-bar {
+      display: flex; gap: 7px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.42);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .persona-bar button {
+      border: 0; background: transparent; color: #162936;
+      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .persona-bar button.active {
+      background: #12212b; color: #6efce8;
+    }
+
+    /* Main Workspace Grid inside Frosted Shell */
+    .workspace {
+      padding: 24px 28px 26px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) { .workspace { grid-template-columns: 1fr; } }
+
+    /* Sleek Frosted Device Mockup */
+    .device-shell {
+      background: linear-gradient(155deg, #1b2a35 0%, #0d171f 100%);
+      border-radius: 34px;
+      padding: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 24px 48px rgba(13, 28, 38, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      position: sticky;
+      top: 18px;
+    }
+    .device-notch {
+      width: 108px; height: 15px; background: #0d171f; border-radius: 0 0 12px 12px;
+      margin: -2px auto 6px;
+    }
+    .device-screen {
+      background: rgba(244, 249, 251, 0.94);
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 660px;
+      display: flex;
+      flex-direction: column;
     }
     .app-topbar {
-      background: #fff; padding: 12px 16px; border-bottom: 1px solid var(--g-border);
-      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--glass-border-subtle);
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .app-title { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
-    .app-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--g-mint); }
+    .app-title { font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 6px; color: var(--ink); }
     .app-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); background: #fff;
-      border-bottom: 1px solid var(--g-border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid var(--glass-border-subtle);
     }
     .app-tab {
-      padding: 9px 4px; font-size: 11px; font-weight: 600; color: var(--g-muted);
-      border: 0; background: transparent; cursor: pointer; border-bottom: 2px solid transparent;
+      padding: 9px 4px; font-size: 11px; font-weight: 700; color: var(--ink-muted);
+      border: 0; background: transparent; cursor: pointer; border-bottom: 2px solid transparent; transition: 0.15s;
     }
-    .app-tab.active { color: var(--g-mint-dark); border-bottom-color: var(--g-mint); background: #f0fdf9; }
-    .phone-body { padding: 14px; flex: 1; overflow-y: auto; max-height: 580px; }
+    .app-tab.active {
+      color: var(--mint-deep); border-bottom-color: var(--mint);
+      background: rgba(94, 252, 232, 0.14);
+    }
+    .phone-body { padding: 13px; flex: 1; overflow-y: auto; max-height: 565px; }
 
-    /* Cards inside phone & desktop */
-    .card {
-      background: var(--g-card); border: 1px solid var(--g-border); border-radius: 14px;
-      padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(15,23,42,0.03);
+    /* Glass Panels & Cards */
+    .g-panel {
+      background: var(--glass-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 28px rgba(17, 36, 48, 0.06);
     }
-    .card-mint { background: var(--g-mint-soft); border-color: #99f6e4; }
-    .card-amber { background: var(--g-amber-soft); border-color: #fcd34d; }
-    .card-red { background: var(--g-red-soft); border-color: #fca5a5; }
-    .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--g-muted); }
-    .big-num { font-size: 22px; font-weight: 800; color: var(--g-navy); margin-top: 2px; }
+    .p-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(15, 32, 44, 0.04);
+    }
+    .p-card.mint { background: rgba(226, 252, 244, 0.85); border-color: rgba(0, 184, 143, 0.35); }
+    .p-card.warn { background: rgba(254, 247, 224, 0.88); border-color: rgba(217, 119, 6, 0.35); }
+    .p-card.danger { background: rgba(254, 235, 236, 0.90); border-color: rgba(200, 35, 51, 0.35); }
+
+    .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.55px; color: var(--ink-muted); }
+    .big-num { font-size: 21px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
     .chip {
-      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
     }
-    .chip-green { background: #dcfce7; color: #166534; }
-    .chip-amber { background: #fef3c7; color: #92400e; }
-    .chip-red { background: #fee2e2; color: #991b1b; }
-    .chip-blue { background: #dbeafe; color: #1e40af; }
+    .c-mint { background: rgba(0, 184, 143, 0.14); color: #006e54; }
+    .c-warn { background: rgba(217, 119, 6, 0.14); color: #92400e; }
+    .c-red { background: rgba(200, 35, 51, 0.14); color: #991b1b; }
+    .c-slate { background: rgba(17, 28, 38, 0.09); color: #1e293b; }
 
     .btn {
-      border: 0; border-radius: 10px; padding: 10px 14px; font-size: 12.5px; font-weight: 700;
+      border: 0; border-radius: 10px; padding: 9px 13px; font-size: 12px; font-weight: 700;
       cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: var(--g-mint); color: #052e23; width: 100%; }
-    .btn-primary:hover { background: #00bb8c; }
-    .btn-outline { background: #fff; color: var(--g-navy); border: 1px solid #cbd5e1; width: 100%; }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-sm { padding: 6px 10px; font-size: 11.5px; width: auto; border-radius: 8px; }
-
-    .input-row { margin-bottom: 10px; }
-    .input-row label { display: block; font-size: 11.5px; font-weight: 600; color: var(--g-slate); margin-bottom: 4px; }
-    .input-row input, .input-row select {
-      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 13px; font-weight: 600; color: var(--g-navy); background: #fff;
+    .btn-glow {
+      background: linear-gradient(135deg, #00c49a 0%, #009c7a 100%);
+      color: #ffffff; width: 100%;
+      box-shadow: 0 4px 16px rgba(0, 184, 143, 0.32);
     }
+    .btn-glow:hover { filter: brightness(1.05); }
+    .btn-glass {
+      background: rgba(255,255,255,0.8); color: var(--ink); border: 1px solid rgba(17,28,38,0.14); width: 100%;
+    }
+    .btn-glass:hover { background: #ffffff; }
+    .btn-sm { padding: 5px 9px; font-size: 11px; width: auto; border-radius: 8px; }
+
     .bar-track {
-      height: 12px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; margin: 8px 0;
+      height: 10px; border-radius: 999px; background: rgba(15,23,42,0.1); overflow: hidden; display: flex; margin: 7px 0;
     }
-    .bar-eq { background: #3b82f6; }
-    .bar-debt { background: #00d09c; }
-    .bar-sav { background: #f59e0b; }
+    .bar-eq { background: #2563eb; }
+    .bar-debt { background: #00b88f; }
+    .bar-sav { background: #94a3b8; }
 
-    /* Right Panel: Analytics & Scenario Control Center */
-    .panel {
-      background: #fff; border: 1px solid var(--g-border); border-radius: 18px;
-      padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 18px;
-    }
     .panel-hdr {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--g-border);
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }
-    .panel-hdr h2 { font-size: 16px; font-weight: 800; }
+    .panel-hdr h2 { font-size: 15.5px; font-weight: 800; color: var(--ink); }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (max-width: 720px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
 
-    .kpi-box {
-      background: #f8fafc; border: 1px solid var(--g-border); border-radius: 12px; padding: 12px;
+    .kpi-tile {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      padding: 12px;
     }
-    .kpi-box .val { font-size: 20px; font-weight: 800; margin-top: 2px; }
-    .kpi-box .sub { font-size: 11px; color: var(--g-muted); margin-top: 2px; }
+    .kpi-tile .val { font-size: 19px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-tile .sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
 
-    .scenario-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sc-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .sc-btn {
-      padding: 8px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff;
-      font-size: 12px; font-weight: 700; color: var(--g-slate); cursor: pointer; transition: 0.15s;
+      padding: 7px 12px; border-radius: 999px;
+      border: 1px solid rgba(17, 28, 38, 0.14);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 11.5px; font-weight: 700; color: var(--ink-soft); cursor: pointer; transition: 0.15s;
     }
-    .sc-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-    .sc-btn:hover:not(.active) { background: #f1f5f9; }
+    .sc-btn.active {
+      background: #111e27; color: var(--glow-mint); border-color: #111e27;
+      box-shadow: 0 4px 12px rgba(17, 30, 39, 0.22);
+    }
+    .sc-btn:hover:not(.active) { background: #ffffff; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; }
-    th { font-size: 11px; text-transform: uppercase; color: var(--g-muted); background: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(15, 23, 42, 0.08); }
+    th { font-size: 10.2px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink-muted); font-weight: 800; }
     .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 
     .audit-log {
-      background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
-      max-height: 180px; overflow-y: auto;
+      background: rgba(12, 24, 32, 0.88);
+      backdrop-filter: blur(12px);
+      color: #d9ece8;
+      border: 1px solid rgba(94, 252, 232, 0.24);
+      border-radius: 14px;
+      padding: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.2px;
+      max-height: 170px;
+      overflow-y: auto;
     }
-    .audit-line { margin-bottom: 5px; border-left: 2px solid var(--g-mint); padding-left: 8px; }
+    .audit-line { margin-bottom: 5px; border-left: 2px solid var(--glow-mint); padding-left: 9px; }
+
     .disclaimer {
-      text-align: center; font-size: 11.5px; color: var(--g-muted); padding: 16px 20px 28px;
+      text-align: center; font-size: 11px; color: #1b2f3b;
+      padding: 12px 24px 18px;
+      border-top: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.22);
     }
   </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <div class="logo-mark">G</div>
-    <div>
-      <h1>Groww GoalPilot <span style="font-weight:400; color:#6ee7b7;">· Interactive AI Co-Pilot Demo</span></h1>
-      <p>UDGAM '27 PMx Round 1 · Goal-First Investing (6–36 Months) · Zero-Login Working Prototype</p>
-    </div>
-  </div>
-  <div class="hdr-controls">
-    <span class="badge-public">SEBI-Compliant · 0% Commission Direct Plans · Consent-Gated</span>
-    <div class="pill-toggle" id="langToggle">
-      <button class="active" onclick="setLang('en')">English</button>
-      <button onclick="setLang('hi')">Hinglish</button>
-    </div>
-  </div>
-</header>
 
-<main class="container">
-  <!-- LEFT: MOBILE PHONE SIMULATOR -->
-  <section class="phone-wrap" aria-label="Groww GoalPilot Mobile Prototype">
-    <div class="phone-notch"></div>
-    <div class="phone-screen">
-      <div class="app-topbar">
-        <div class="app-title"><span class="app-dot"></span> Groww <span style="color:#00a87e;">GoalPilot</span></div>
-        <span class="chip chip-blue" id="personaBadge">Aarav · 23 · Indore</span>
+<div class="shell">
+  <!-- FROSTED FLOWING GLASS HERO -->
+  <section class="hero-stage">
+    <!-- Flowing Silver-Glass & Subtle Emerald Botanical Wave Backdrop -->
+    <svg class="hero-waves" viewBox="0 0 1320 360" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="w1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+          <stop offset="55%" stop-color="#d4e1e8" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#5d7988" stop-opacity="0.52"/>
+        </linearGradient>
+        <linearGradient id="w2" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#112b32" stop-opacity="0.78"/>
+          <stop offset="50%" stop-color="#224c55" stop-opacity="0.48"/>
+          <stop offset="100%" stop-color="#eef5f8" stop-opacity="0.82"/>
+        </linearGradient>
+        <linearGradient id="w3" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0b2228" stop-opacity="0.82"/>
+          <stop offset="60%" stop-color="#9cb5c2" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.72"/>
+        </linearGradient>
+        <radialGradient id="halo" cx="50%" cy="62%" r="36%">
+          <stop offset="0%" stop-color="#6efce8" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#6efce8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1320" height="360" fill="url(#halo)"/>
+      <!-- Upper sweeping specular ribbon -->
+      <path d="M0,210 C220,175 380,295 660,260 C920,228 1090,95 1320,115 L1320,360 L0,360 Z" fill="url(#w1)"/>
+      <!-- Deep glass wave ridge -->
+      <path d="M0,255 C210,205 390,328 690,275 C960,228 1120,145 1320,165 L1320,360 L0,360 Z" fill="url(#w2)"/>
+      <!-- Crisp bright foreground rim -->
+      <path d="M0,285 C235,235 420,342 745,288 C995,246 1165,180 1320,198 L1320,360 L0,360 Z" fill="url(#w3)"/>
+      <!-- Subtle specular highlight curve -->
+      <path d="M0,255 C210,205 390,328 690,275 C960,228 1120,145 1320,165" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+      <path d="M620,282 C880,255 1070,178 1220,130" fill="none" stroke="rgba(94,252,232,0.45)" stroke-width="2.5"/>
+    </svg>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <span>Groww GoalPilot <span style="font-weight:400; opacity:0.8;">· Intelligent Flow</span></span>
       </div>
-      <div class="app-tabs">
-        <button class="app-tab active" onclick="switchTab(0)">1. Setup</button>
-        <button class="app-tab" onclick="switchTab(1)">2. Plan</button>
-        <button class="app-tab" onclick="switchTab(2)">3. Approve</button>
-        <button class="app-tab" onclick="switchTab(3)">4. Ask AI</button>
+      <nav class="nav-links">
+        <a href="#mobile-copilot">Mobile Co-Pilot</a>
+        <a href="#engine-deck">Allocation Engine</a>
+        <a href="#monte-carlo">Monte Carlo</a>
+        <a href="#consent-log">Consent Audit</a>
+      </nav>
+      <div class="nav-right">
+        <span class="glass-search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> 0% Fee Direct EOP · SEBI-Aligned</span>
+        <div class="lang-pill" id="langToggle">
+          <button class="active" onclick="setLang('en')">English</button>
+          <button onclick="setLang('hi')">Hinglish</button>
+        </div>
+        <button class="obsidian-btn" onclick="selectScenario('market_rally'); switchTab(2);">
+          <span class="dot-pulse"></span> Inspect Approval Gate
+        </button>
       </div>
-      <div class="phone-body" id="phoneBody"></div>
+    </header>
+
+    <div class="hero-center">
+      <h1>Intelligent Goal Flow</h1>
+      <p>Deterministic glidepath engine &amp; GR-1 multilingual AI co-pilot helping India’s 21–28 first-time earners reach 6–36 month life goals on time.</p>
+      <button class="glow-cta" onclick="document.getElementById('engine-deck').scrollIntoView({behavior:'smooth'});">
+        EXPLORE LIVE ENGINE
+      </button>
+    </div>
+
+    <div class="hero-bottom">
+      <!-- Translucent Dark Telemetry HUD (inspired by bottom-left dark glass widget in reference) -->
+      <div class="hud-glass" id="heroHud"></div>
+
+      <div class="persona-bar">
+        <button class="active" id="p-aarav" onclick="selectPersona('aarav')">Aarav · 23 · Bike (₹1.32L)</button>
+        <button id="p-riya" onclick="selectPersona('riya')">Riya · 24 · Camera (₹89.9k)</button>
+        <button id="p-kabir" onclick="selectPersona('kabir')">Kabir · 26 · Laptop (₹1.02L)</button>
+      </div>
     </div>
   </section>
 
-  <!-- RIGHT: LIVE ALLOCATION ENGINE & SCENARIO STRESS-TESTER -->
-  <section>
-    <div class="panel">
-      <div class="panel-hdr">
-        <div>
-          <h2 id="engineTitle">Live Allocation Engine — Aarav's Bike Goal Stress-Tester</h2>
-          <p style="font-size:12px; color:var(--g-muted);">Deterministic Math Core + Macro Shock Triggers + 10,000-Path Monte Carlo Calibration</p>
+  <!-- MAIN INTERACTIVE WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT: SLEEK DEVICE CO-PILOT -->
+    <section class="device-shell" id="mobile-copilot" aria-label="Groww GoalPilot Mobile Prototype">
+      <div class="device-notch"></div>
+      <div class="device-screen">
+        <div class="app-topbar">
+          <div class="app-title"><span class="dot-pulse" style="background:#00b88f;"></span> Groww GoalPilot</div>
+          <span class="chip c-slate" id="personaBadge">Aarav · 23 · Indore</span>
         </div>
-        <div class="pill-toggle" style="background:#f1f5f9;" id="planModeToggle">
-          <button onclick="setBudgetMode(3000)" id="btn3000">Hard Cap ₹3,000/mo</button>
-          <button class="active" onclick="setBudgetMode(3350)" id="btn3350">Recommended ₹3,350/mo (+₹12/day)</button>
+        <div class="app-tabs">
+          <button class="app-tab" onclick="switchTab(0)">1. Setup</button>
+          <button class="app-tab" onclick="switchTab(1)">2. Plan</button>
+          <button class="app-tab active" onclick="switchTab(2)">3. Approve</button>
+          <button class="app-tab" onclick="switchTab(3)">4. Ask AI</button>
+        </div>
+        <div class="phone-body" id="phoneBody"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: ALLOCATION ENGINE & STRESS-TESTER -->
+    <section id="engine-deck">
+      <div class="g-panel">
+        <div class="panel-hdr">
+          <div>
+            <h2>Live Allocation Engine — Stress-Test &amp; Glidepath Simulator</h2>
+            <p style="font-size:11.8px; color:var(--ink-muted);">Deterministic Math Core · Macro Shock Rules · 10,000-Path Monte Carlo Calibration</p>
+          </div>
+          <div class="lang-pill" style="background:rgba(17,28,38,0.08); border-color:rgba(17,28,38,0.12);" id="planModeToggle">
+            <button onclick="setBudgetMode(3000)" id="btn3000">Hard Cap ₹3,000/mo</button>
+            <button class="active" onclick="setBudgetMode(3350)" id="btn3350">Plan B ₹3,350/mo (+₹12/day)</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="topKpis" style="margin-bottom:14px;"></div>
+
+        <div class="lbl" style="margin-bottom:7px;">Trigger a “Moment That Matters” Scenario (All 5 Prompt Shocks + Macro #5):</div>
+        <div class="sc-grid" id="scenarioButtons"></div>
+
+        <div id="scenarioBanner" class="p-card mint" style="margin-bottom:14px;"></div>
+
+        <div class="grid-2">
+          <div class="p-card" style="padding:10px; margin:0;">
+            <div class="lbl" style="margin-bottom:5px;">24-Month Corpus Trajectory vs. Bike Target</div>
+            <svg id="glideChart" viewBox="0 0 460 215" style="width:100%;"></svg>
+          </div>
+          <div class="p-card" style="padding:10px; margin:0;">
+            <div class="lbl" style="margin-bottom:5px;">Dynamic Glide Split (Equity → Debt → Savings)</div>
+            <svg id="stackChart" viewBox="0 0 460 215" style="width:100%;"></svg>
+          </div>
         </div>
       </div>
 
-      <div class="grid-3" id="topKpis" style="margin-bottom:14px;"></div>
-
-      <div class="lbl" style="margin-bottom:6px;">Trigger a "Moment That Matters" Scenario (Page 13 Test Cases + Macro #5):</div>
-      <div class="scenario-grid" id="scenarioButtons"></div>
-
-      <div id="scenarioBanner" class="card card-mint" style="margin-bottom:14px;"></div>
-
-      <div class="grid-2">
-        <div>
-          <div class="lbl" style="margin-bottom:6px;">24-Month Glide Path Trajectory (Corpus vs Bike Target)</div>
-          <svg id="glideChart" viewBox="0 0 460 220" style="width:100%; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px;"></svg>
+      <div class="g-panel" id="monte-carlo">
+        <div class="panel-hdr">
+          <h2>Strategy Comparison (10,000-Path Monte Carlo · Aarav 24M)</h2>
+          <span class="chip c-mint">Base Principal ₹1,12,000 · Target ₹1,32,300</span>
         </div>
-        <div>
-          <div class="lbl" style="margin-bottom:6px;">Asset Split Over Time (Equity → Debt → Savings)</div>
-          <svg id="stackChart" viewBox="0 0 460 220" style="width:100%; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px;"></svg>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th class="num">Hit ≥₹1.32L</th>
+                <th class="num">Within 2%</th>
+                <th class="num">Loss Risk</th>
+                <th class="num">P05 Floor</th>
+                <th class="num">Median M24</th>
+                <th class="num">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>100% Savings (3% p.a., ₹3,000/mo)</td>
+                <td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td>
+                <td class="num">₹1,16,698</td><td class="num">₹1,16,698</td>
+                <td><span class="chip c-red">Short −₹15,602</span></td>
+              </tr>
+              <tr>
+                <td>100% Debt MF (7% p.a., ₹3,000/mo)</td>
+                <td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td>
+                <td class="num">₹1,21,441</td><td class="num">₹1,23,108</td>
+                <td><span class="chip c-warn">Short −₹9,188</span></td>
+              </tr>
+              <tr>
+                <td>100% Equity (Finfluencer Tip, ₹3,000/mo)</td>
+                <td class="num">44.1%</td><td class="num">48.4%</td><td class="num" style="color:#c82333;">22.1%</td>
+                <td class="num" style="color:#c82333;">₹95,326</td><td class="num">₹1,28,682</td>
+                <td><span class="chip c-red">1 in 5 Lose Principal</span></td>
+              </tr>
+              <tr>
+                <td>Static 50% Eq / 50% Debt (₹3,000/mo)</td>
+                <td class="num">31.7%</td><td class="num">39.2%</td><td class="num">8.9%</td>
+                <td class="num">₹1,08,919</td><td class="num">₹1,26,672</td>
+                <td><span class="chip c-warn">Unprotected Tail</span></td>
+              </tr>
+              <tr>
+                <td><strong>GoalPilot Glide (Hard Cap ₹3,000/mo)</strong></td>
+                <td class="num">4.4%</td><td class="num">15.5%</td><td class="num" style="color:#007a5e;">1.0%</td>
+                <td class="num">₹1,15,181</td><td class="num">₹1,23,613</td>
+                <td><span class="chip c-slate">Flags −₹8.4k Day-0</span></td>
+              </tr>
+              <tr style="background:rgba(94, 252, 232, 0.16);">
+                <td><strong>GoalPilot Glide + ₹350/mo (₹12/day)</strong></td>
+                <td class="num">49.1%</td><td class="num"><strong>81.7%</strong></td><td class="num" style="color:#007a5e;"><strong>0.8%</strong></td>
+                <td class="num"><strong>₹1,24,292</strong></td><td class="num"><strong>₹1,32,256</strong></td>
+                <td><span class="chip c-mint">81.6% Early Lock-In</span></td>
+              </tr>
+              <tr>
+                <td><strong>Zero-Equity Safe (90D/10S + ₹383/mo)</strong></td>
+                <td class="num">48.7%</td><td class="num"><strong>99.7%</strong></td><td class="num" style="color:#007a5e;"><strong>0.0%</strong></td>
+                <td class="num"><strong>₹1,30,700</strong></td><td class="num"><strong>₹1,32,271</strong></td>
+                <td><span class="chip c-mint">Zero-Risk Option</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
 
-    <div class="panel">
-      <div class="panel-hdr">
-        <h2>Strategy Comparison (10,000-Path Monte Carlo Simulation · Aarav 24M)</h2>
-        <span class="chip chip-green">Principal = ₹1,12,000 (Base) | Target = ₹1,32,300</span>
+      <div class="g-panel" id="consent-log" style="margin-bottom:0;">
+        <div class="panel-hdr">
+          <h2>Consent &amp; Deterministic Verifier Audit Trail</h2>
+          <span class="chip c-mint">Zero Unconsented Orders · AST Math Check = 100%</span>
+        </div>
+        <div class="audit-log" id="auditLog"></div>
       </div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Strategy</th>
-              <th class="num">Hit ≥₹1.32L</th>
-              <th class="num">Within 2%</th>
-              <th class="num">Principal Loss Risk</th>
-              <th class="num">P05 Worst Case</th>
-              <th class="num">Median M24</th>
-              <th class="num">Verdict</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>100% Savings (3% p.a., ₹3,000/mo)</td>
-              <td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td>
-              <td class="num">₹1,16,698</td><td class="num">₹1,16,698</td>
-              <td><span class="chip chip-red">Short -₹15,602</span></td>
-            </tr>
-            <tr>
-              <td>100% Debt MF (7% p.a., ₹3,000/mo)</td>
-              <td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td>
-              <td class="num">₹1,21,441</td><td class="num">₹1,23,108</td>
-              <td><span class="chip chip-amber">Short -₹9,188</span></td>
-            </tr>
-            <tr>
-              <td>100% Equity (Finfluencer Tip, ₹3,000/mo)</td>
-              <td class="num">44.1%</td><td class="num">48.4%</td><td class="num" style="color:#dc2626;">22.1%</td>
-              <td class="num" style="color:#dc2626;">₹95,326</td><td class="num">₹1,28,682</td>
-              <td><span class="chip chip-red">1 in 5 Lose Principal</span></td>
-            </tr>
-            <tr>
-              <td>Static 50% Eq / 50% Debt (₹3,000/mo)</td>
-              <td class="num">31.7%</td><td class="num">39.2%</td><td class="num">8.9%</td>
-              <td class="num">₹1,08,919</td><td class="num">₹1,26,672</td>
-              <td><span class="chip chip-amber">Unprotected Tail</span></td>
-            </tr>
-            <tr style="background:#f0fdf9;">
-              <td><strong>GoalPilot Glide (Hard Cap ₹3,000/mo)</strong></td>
-              <td class="num">4.4%</td><td class="num">15.5%</td><td class="num" style="color:#00a87e;">1.0%</td>
-              <td class="num">₹1,15,181</td><td class="num">₹1,23,613</td>
-              <td><span class="chip chip-blue">Flags -₹8.4k Gap Day-0</span></td>
-            </tr>
-            <tr style="background:#ecfdf5;">
-              <td><strong>GoalPilot Glide + ₹350/mo (₹12/day)</strong></td>
-              <td class="num">49.1%</td><td class="num"><strong>81.7%</strong></td><td class="num" style="color:#00a87e;"><strong>0.8%</strong></td>
-              <td class="num"><strong>₹1,24,292</strong></td><td class="num"><strong>₹1,32,256</strong></td>
-              <td><span class="chip chip-green">81.6% Early Lock-In</span></td>
-            </tr>
-            <tr>
-              <td><strong>Zero-Equity Safe (90D/10S + ₹383/mo)</strong></td>
-              <td class="num">48.7%</td><td class="num"><strong>99.7%</strong></td><td class="num" style="color:#00a87e;"><strong>0.0%</strong></td>
-              <td class="num"><strong>₹1,30,700</strong></td><td class="num"><strong>₹1,32,271</strong></td>
-              <td><span class="chip chip-green">Zero-Risk Option</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    </section>
+  </main>
 
-    <div class="panel">
-      <div class="panel-hdr">
-        <h2>Consent & Deterministic Verification Audit Log</h2>
-        <span class="chip chip-blue">Zero Unconsented Orders · Arithmetic Check = 100%</span>
-      </div>
-      <div class="audit-log" id="auditLog"></div>
-    </div>
-  </section>
-</main>
-
-<div class="disclaimer">
-  Disclaimer: All figures, returns (Savings 3%, Debt 7%, Equity 12% CAGR / 17.5% vol), and scenarios are hypothetical modeling for the UDGAM '27 PMx case exercise only. They are not forecasts, guarantees, or SEBI-regulated investment advice.
+  <footer class="disclaimer">
+    UDGAM ’27 PMx Round 1 · Groww GoalPilot Interactive Prototype (No Login Required). All figures, asset return assumptions (Savings 3%, Debt 7%, Equity 12% CAGR / 17.5% vol), and scenarios are hypothetical for this exercise only and do not constitute forecasts, guarantees, or SEBI-regulated investment advice.
+  </footer>
 </div>
 
 <script>
 const STATE = {
   lang: 'en',
-  tab: 2, // Start on Tab 3 (Mandatory Approval Screen) or switch freely! Wait let's start on Tab 0 or 2? Let's start on Tab 0 Setup or Tab 2 Approve—actually Tab 1 Plan with 1-click jump to Approve! Let's default Tab 2? No, Tab 0 shows full journey best; let's default Tab 1 Plan + alert banner to Tab 2!
+  tab: 2,
   persona: 'aarav',
   budget: 3350,
   scenario: 'market_rally',
   approvedScenarios: {},
   logs: [
-    '[INIT] Loaded GoalPilot Deterministic Engine v1.0 | Direct EOP Mode (0% commission)',
+    '[INIT] GoalPilot Deterministic Core v1.0 active | 0% Commission Direct EOP Mode',
     '[CHECK] Zero-equity feasibility test for Aarav (₹40k + ₹3k/mo @ 7% Debt) = ₹1,23,112 -> Shortfall ₹9,188 disclosed.',
     '[PLAN] Initial split set: 50% Equity / 40% Debt / 10% Savings + ₹350/mo micro-booster (₹12/day).'
   ]
 };
-STATE.tab = 2; // Open directly on the key Consent Approval Screen so evaluators see it immediately, while tabs 1-4 explore the whole flow!
 
 const PERSONAS = {
   aarav: { name: 'Aarav · 23 · Indore', goal: 'Bike Purchase', priceNow: 120000, inflation: 5, months: 24, saved: 40000, monthly: 3000, voice: '"Bhai, 2 saal mein ₹1.2 lakh ki bike leni hai, ₹40k hain aur ₹3k/month bacha sakta hoon."' },
   riya: { name: 'Riya · 24 · Pune', goal: 'Side-Biz Camera', priceNow: 80000, inflation: 6, months: 24, saved: 60000, monthly: 1200, voice: '"2 saal baad ₹80,000 ka camera chahiye side business ke liye, ₹60k ready hain."' },
-  kabir: { name: 'Kabir · 26 · Jaipur', goal: 'Certification + Laptop', priceNow: 95000, inflation: 6, months: 15, saved: 25000, monthly: 5000, voice: '"15 months mein ₹95k laptop aur course ke liye chahiye, ₹5k/month SIP karunga."' }
+  kabir: { name: 'Kabir · 26 · Jaipur', goal: 'Laptop + Course', priceNow: 95000, inflation: 6, months: 15, saved: 25000, monthly: 5000, voice: '"15 months mein ₹95k laptop aur certification ke liye chahiye, ₹5k/mo SIP karunga."' }
 };
 
 const SCENARIOS = [
-  { id: 'base', label: 'Base Glide Plan', tag: 'On Track' },
-  { id: 'market_rally', label: 'M12: Market Rally (+25%)', tag: 'Lock-In Trigger' },
-  { id: 'market_dip', label: 'M18: Market Dip (-15%)', tag: 'Hold & Protect' },
-  { id: 'inflation_shock', label: 'Yr1: Inflation Shock (10%)', tag: 'Top-Up Nudge' },
-  { id: 'rate_cut', label: 'M6: RBI Rate Cut (-50 bps)', tag: 'Hold Steady' },
-  { id: 'income_raise', label: 'M12: +20% Salary Raise', tag: 'Early Finish' },
-  { id: 'job_loss', label: 'M12: 2-Mo Job Loss', tag: 'GoalPause' },
-  { id: 'inr_depreciation', label: 'Macro #5: INR Fall (-4.5%)', tag: 'Import Alert' }
+  { id: 'base', label: 'Base Glide Plan' },
+  { id: 'market_rally', label: 'M12: Rally (+25%)' },
+  { id: 'market_dip', label: 'M18: Dip (−15%)' },
+  { id: 'inflation_shock', label: 'Yr1: Inflation (10%)' },
+  { id: 'rate_cut', label: 'M6: RBI Cut (−50bps)' },
+  { id: 'income_raise', label: 'M12: +20% Raise' },
+  { id: 'job_loss', label: 'M12: 2-Mo Pause' },
+  { id: 'inr_depreciation', label: 'Macro #5: INR (−4.5%)' }
 ];
 
 function mf(r) { return Math.pow(1 + r, 1/12) - 1; }
@@ -439,91 +775,100 @@ function runSim(sc, baseContrib, personaKey = 'aarav') {
 
 const SCENARIO_COPY = {
   base: {
-    en: { title: 'Steady Glide-Path Active (On Schedule)', desc: 'Equity automatically glides down from 50% (M1) → 35% (M7) → 20% (M13) → 0% (M19+) to protect your bike down-payment in the final 6 months.', action: 'No manual switch needed today', btn: 'Keep Auto-Glide Active' },
-    hi: { title: 'Glide-Path Bilkul Track Par Hai', desc: 'Aapka paisa M1 mein 50% Equity se dheere-dheere M19 tak 0% Equity par aa jayega, taaki bike lene se 6 mahine pehle market crash ka darr na rahe.', action: 'Aaj koi badlav zaroori nahi hai', btn: 'Auto-Glide Chalu Rakhein' }
+    en: { title: 'Steady Glide-Path Active (On Schedule)', desc: 'Equity glides smoothly from 50% (M1) → 35% (M7) → 20% (M13) → 0% (M19+) to protect purchase cash in the final 6 months.', action: 'No manual switch needed today', btn: 'Keep Auto-Glide Active' },
+    hi: { title: 'Glide-Path Bilkul Track Par Hai', desc: 'Aapka paisa M1 mein 50% Equity se M19 tak 0% Equity par aa jayega, taaki bike lene se 6 mahine pehle market crash ka darr na rahe.', action: 'Aaj koi badlav zaroori nahi', btn: 'Auto-Glide Chalu Rakhein' }
   },
   market_rally: {
-    en: { title: 'Month 12 Alert: Equity +25% — Lock In Gains Now!', desc: 'Your equity bucket jumped +25%. With 12 months left, shifting gains to 80% Debt (7%) + 20% Savings (3%) reaches ₹1,36,275 with 99.9% certainty. Staying in equity risks losing gains before delivery.', action: 'Shift 38% Equity → 0% Equity (80% Debt / 20% Savings)', btn: 'Approve Lock-In (1-Tap Consent)' },
-    hi: { title: 'Month 12 Khushkhabri: Market +25% Badha — Munafa Lock Karein!', desc: 'Aapka equity hissa 25% badh gaya hai. Ab 12 mahine baaki hain — agar aap gains ko 80% Debt (7%) mein shift karein toh ₹1,36,275 lagbhag pakka hai. Lalach mein equity rakhne par crash ka risk rehta hai.', action: '38% Equity → 0% Equity (80% Debt / 20% Savings) mein shift karein', btn: '1-Tap Consent se Lock Karein' }
+    en: { title: 'Month 12 Alert: Equity +25% — Lock In Gains Now!', desc: 'Your equity bucket jumped +25%. Shifting gains to 80% Debt (7%) + 20% Savings (3%) reaches ₹1,36,275 with 99.9% certainty and zero final-year crash risk.', action: 'Shift 38% Equity → 0% Equity (80% Debt / 20% Savings)', btn: 'Approve Lock-In (OTP / Biometric)' },
+    hi: { title: 'Month 12 Alert: Market +25% Badha — Munafa Lock Karein!', desc: 'Equity 25% badh gaya hai. Ab gains ko 80% Debt (7%) mein lock karne par ₹1,36,275 lagbhag pakka hai aur final year crash risk 0% ho jayega.', action: '38% Equity → 0% Equity (80% Debt / 20% Savings)', btn: 'Consent Se Lock Karein' }
   },
   market_dip: {
-    en: { title: 'Month 18 Alert: Equity Dropped -15% — Stay Calm, Don’t Sell Low!', desc: 'Because GoalPilot already glided your equity down to 10%, the -15% crash hit your corpus by only -₹1,600 (-1.5%) instead of -15%! Do NOT redeem equity at the bottom. Redirect new SIPs to Debt + optional ₹300/mo boost.', action: 'Hold existing 8.4% Equity + Route New SIPs 100% to Debt/Savings', btn: 'Approve Dip Shield & +₹300/mo' },
-    hi: { title: 'Month 18 Alert: Market -15% Gira — Ghabrayein Nahi, Bechiyega Mat!', desc: 'GoalPilot ne pehle hi aapka Equity ghata kar sirf 10% kar diya tha, isliye 15% crash ka asar sirf -₹1,600 (-1.5%) pada! Bottom par loss book mat karein — naye SIP sirf Debt mein bhejein.', action: 'Purana Equity Hold Karein + Naye SIP 100% Debt mein Daalein', btn: 'Dip Shield Approve Karein' }
+    en: { title: 'Month 18 Alert: Equity Dropped −15% — Stay Calm, Hold Steady!', desc: 'Because GoalPilot had already glided equity down to 10%, the −15% crash hit your corpus by only −₹1,600 (−1.5%) instead of −15%. Hold existing equity; route new SIPs to Debt.', action: 'Hold 8.4% Equity + Route New SIPs 100% to Debt/Savings', btn: 'Approve Dip Shield & +₹300/mo' },
+    hi: { title: 'Month 18 Alert: Market −15% Gira — Ghabrayein Nahi!', desc: 'GoalPilot ne pehle hi Equity sirf 10% rakha tha, isliye crash ka asar sirf −₹1,600 (−1.5%) pada! Bottom par mat bechein—naye SIP Debt mein daalein.', action: 'Purana Equity Hold Karein + Naye SIP Debt Mein Daalein', btn: 'Dip Shield Approve Karein' }
   },
   inflation_shock: {
-    en: { title: 'Year-1 Bike Price Rose 10% (₹1,32,000 → Projected ₹1,38,600)', desc: 'Bike inflation ran double your 5% estimate, adding ₹6,300 to your goal. GoalPilot blocks chasing risky equity with 12 months left; instead, boost SIP by ₹550/mo (₹18/day) to hit ₹1,39,729 safely.', action: 'Increase Monthly SIP ₹3,350 → ₹3,900/mo (Keep Safe Glide)', btn: 'Approve +₹550/mo Inflation Shield' },
-    hi: { title: 'Year-1 Bike Price 10% Badh Gayi (Naya Target ₹1,38,600)', desc: 'Bike ke daam umeed se zyada badhe (+₹6,300 gap). 12 mahine mein risky stocks lena galat hoga — sirf ₹550/month (₹18/day) SIP badhane se aap time par bike le paayenge.', action: 'Monthly SIP +₹550/mo Badhayein (Zero Extra Equity Risk)', btn: 'Inflation Top-Up Approve Karein' }
+    en: { title: 'Year-1 Bike Price Rose 10% (Projected ₹1,38,600)', desc: 'Inflation ran double your 5% baseline (+₹6,300 gap). GoalPilot blocks risky equity chasing with 12m left; boost SIP by ₹550/mo (₹18/day) to hit ₹1,39,729 safely.', action: 'Increase Monthly SIP +₹550/mo (Zero Equity Hike)', btn: 'Approve +₹550/mo Shield' },
+    hi: { title: 'Year-1 Bike Price 10% Badh Gayi (Target ₹1,38,600)', desc: 'Bike +₹6,300 mehangi hui hai. 12 mahine mein risky stocks mat lein—sirf ₹550/month (₹18/day) SIP badhane se bike time par mil jayegi.', action: 'Monthly SIP +₹550/mo Badhayein', btn: 'Inflation Top-Up Approve Karein' }
   },
   rate_cut: {
-    en: { title: 'Month 6 RBI Repo Cut (-50 bps): Hold Steady — Do Nothing!', desc: 'Debt MF yield eases 7.0% → 6.5%. Total 18-month impact on your bike goal is only -₹578 (₹1,32,321 projected). Switching funds wastes exit/tax friction. GoalPilot recommends doing NOTHING.', action: 'HOLD STEADY · Zero Portfolio Churn Recommended', btn: 'Acknowledge & Keep Plan' },
-    hi: { title: 'RBI Ne Repo Rate 0.5% Ghataya: Koi Badlav Zaroori Nahi!', desc: 'Debt yield 7% se 6.5% hone par aapke goal par sirf ₹578 ka farq padega — aap phir bhi ₹1,32,321 tak pahunch jayenge. Bina wajah switch karna nuksaan hai.', action: 'HOLD STEADY · Kuch Mat Badlein', btn: 'Samajh Gaya, Plan Jaari Rakhein' }
+    en: { title: 'Month 6 RBI Repo Cut (−50 bps): Hold Steady — Do Nothing!', desc: 'Debt yield eases 7.0% → 6.5%. Total 18-month impact is only −₹578 (₹1,32,321 projected). Switching funds adds friction. GoalPilot recommends doing NOTHING.', action: 'HOLD STEADY · Zero Portfolio Churn', btn: 'Acknowledge & Keep Plan' },
+    hi: { title: 'RBI Ne Repo Rate 0.5% Ghataya: Koi Badlav Zaroori Nahi!', desc: 'Debt yield 6.5% hone par sirf ₹578 ka farq padega; aap fir bhi target par hain. Bina wajah switch karna nuksaan hai.', action: 'HOLD STEADY · Kuch Mat Badlein', btn: 'Samajh Gaya, Plan Jaari Rakhein' }
   },
   income_raise: {
-    en: { title: 'Month 12: +20% Salary Raise (+₹7,000/mo) — De-Risk Early!', desc: 'Routing just ₹1,500/mo (21% of your raise) lets you exit ALL equity risk 7 months early and still reach ₹1,52,395 (or buy your bike 3 months early + fund helmet/insurance!).', action: 'Activate Goal Accelerator: +₹1,500/mo & Lock 0% Equity Now', btn: 'Approve Early De-Risk' },
-    hi: { title: 'Badhai Ho! Salary +20% Badhi — Risk Khatam Karein!', desc: 'Nayi salary mein se sirf ₹1,500/month jodne par aap abhi 0% Equity par shift ho sakte hain aur bike 3 mahine pehle ya helmet/accessories ke saath le sakte hain!', action: 'Goal Accelerator Chalu Karein (+₹1,500/mo & 0% Equity)', btn: 'Accelerator Approve Karein' }
+    en: { title: 'Month 12: +20% Salary Raise (+₹7,000/mo) — De-Risk Early!', desc: 'Routing ₹1,500/mo (21% of raise) lets you exit ALL equity risk 7 months early and reach ₹1,52,395 (or buy the bike 3 months ahead of schedule).', action: 'Goal Accelerator: +₹1,500/mo & Lock 0% Equity Now', btn: 'Approve Early De-Risk' },
+    hi: { title: 'Salary +20% Badhi — Risk Aaj Hi Khatam Karein!', desc: 'Sirf ₹1,500/mo jodne par aap abhi 0% Equity par shift ho sakte hain aur bike 3 mahine pehle le sakte hain!', action: 'Accelerator Chalu Karein (+₹1,500/mo)', btn: 'Accelerator Approve Karein' }
   },
   job_loss: {
-    en: { title: 'Month 12: 2-Month Income Pause — GoalPause Guard Activated', desc: 'Zero penalty! Your existing ₹82k stays invested compounding in Debt/Savings while SIP pauses for M12–M13. Post-recovery +₹600/mo catch-up still delivers ₹1,32,531 on Day 730.', action: 'Pause SIP for 60 Days (Keep Corpus Untouched)', btn: 'Activate GoalPause Guard' },
-    hi: { title: '2 Mahine Job Gap: Bina Penalty SIP Pause Karein', desc: 'Chinta na karein — aapke jama ₹82k Debt mein badhte rahenge aur SIP 2 mahine bina penalty ruk jayegi. Nayi job lagte hi +₹600/mo se bike time par mil jayegi.', action: '60-Day SIP Pause Chalu Karein (Paisa Safe Rahega)', btn: 'GoalPause Chalu Karein' }
+    en: { title: 'Month 12: 2-Month Income Pause — GoalPause Guard', desc: 'Zero penalty! Your existing ₹82k stays invested compounding in Debt/Savings while NACH SIP pauses 60 days. Post-recovery +₹600/mo still delivers ₹1,32,531.', action: 'Pause SIP for 60 Days (Keep Corpus Untouched)', btn: 'Activate 60-Day GoalPause' },
+    hi: { title: '2 Mahine Job Gap: Bina Penalty SIP Pause Karein', desc: 'Bina kisi guilt ya penalty ke 60 din SIP pause karein—jama ₹82k badhta rahega. Resume par +₹600/mo se goal time par milega.', action: '60-Day SIP Pause Chalu Karein', btn: 'GoalPause Chalu Karein' }
   },
   inr_depreciation: {
-    en: { title: 'Macro Radar #5: INR Weakened 4.5% — Early Import Price Alert', desc: 'ABS/electronics components in bikes face +2.5% lagged import pass-through (M24 target ₹1,35,450). Adding ₹350/mo from Month 9 cushions the hike 4 months BEFORE showrooms revise MRP.', action: 'Add +₹350/mo Proactive Import Buffer (No Equity Hike)', btn: 'Approve Early Buffer' },
-    hi: { title: 'Macro Alert #5: Dollar Badhne Se Bike Parts Mehange Ho Sakte Hain', desc: 'Rupee 4.5% girne se bike electronics/ABS ki keemat ₹3,150 badh sakti hai. Showroom price badhne se pehle hi ₹350/mo jodne se budget bilkul safe rahega.', action: 'Advance +₹350/mo Buffer Chalu Karein', btn: 'Buffer Approve Karein' }
+    en: { title: 'Macro Radar #5: INR Weakened 4.5% — Early Import Alert', desc: 'Imported bike electronics/ABS face +2.5% lagged cost pass-through (M24 target ₹1,35,450). Adding +₹350/mo from M9 cushions the hike before showroom MRP rises.', action: 'Add +₹350/mo Early Import Buffer', btn: 'Approve Early Buffer' },
+    hi: { title: 'Macro Alert #5: Dollar Badhne Se Bike Parts Mehange Ho Sakte Hain', desc: 'Rupee 4.5% girne se bike ke parts ₹3,150 badh sakte hain. Showroom rate badhne se pehle +₹350/mo buffer jodne se budget safe rahega.', action: 'Advance +₹350/mo Buffer Chalu Karein', btn: 'Buffer Approve Karein' }
   }
 };
 
-function fmt(n) {
-  return '₹' + Math.round(n).toLocaleString('en-IN');
-}
+function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
 
 function addLog(msg) {
   STATE.logs.unshift(`[${new Date().toLocaleTimeString()}] ${msg}`);
   renderLogs();
 }
-
 function renderLogs() {
-  const el = document.getElementById('auditLog');
-  el.innerHTML = STATE.logs.slice(0, 12).map(l => `<div class="audit-line">${l}</div>`).join('');
+  document.getElementById('auditLog').innerHTML = STATE.logs.slice(0, 10).map(l => `<div class="audit-line">${l}</div>`).join('');
 }
 
 function setLang(l) {
   STATE.lang = l;
-  document.querySelectorAll('#langToggle button').forEach((b, i) => b.classList.toggle('active', (i === 0 && l === 'en') || (i === 1 && l === 'hi')));
+  document.querySelectorAll('#langToggle button').forEach((b, i) => b.classList.toggle('active', (i===0 && l==='en') || (i===1 && l==='hi')));
   renderAll();
 }
-
 function setBudgetMode(b) {
   STATE.budget = b;
-  document.getElementById('btn3000').classList.toggle('active', b === 3000);
-  document.getElementById('btn3350').classList.toggle('active', b === 3350);
-  addLog(`Switched monthly plan budget -> ${fmt(b)}/mo`);
+  document.getElementById('btn3000').classList.toggle('active', b===3000);
+  document.getElementById('btn3350').classList.toggle('active', b===3350);
+  addLog(`Budget switched -> ${fmt(b)}/mo`);
   renderAll();
 }
-
 function selectScenario(id) {
   STATE.scenario = id;
-  addLog(`Triggered scenario [${id}] -> Recalculating deterministic glide path`);
+  addLog(`Scenario triggered [${id}] -> Recalculated deterministic glide path`);
   renderAll();
 }
-
 function switchTab(idx) {
   STATE.tab = idx;
-  document.querySelectorAll('.app-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.app-tab').forEach((t, i) => t.classList.toggle('active', i===idx));
   renderPhone();
 }
-
 function selectPersona(key) {
   STATE.persona = key;
+  document.querySelectorAll('.persona-bar button').forEach(b => b.classList.remove('active'));
+  document.getElementById('p-' + key).classList.add('active');
   document.getElementById('personaBadge').textContent = PERSONAS[key].name;
-  addLog(`Switched sample user -> ${PERSONAS[key].name} (${PERSONAS[key].goal})`);
+  addLog(`Persona switched -> ${PERSONAS[key].name}`);
   renderAll();
 }
-
 function approveCurrentScenario() {
   STATE.approvedScenarios[STATE.scenario] = true;
-  addLog(`USER CONSENT SIGNED [1-Tap]: Scenario '${STATE.scenario}' executed via Direct EOP (0% commission).`);
+  addLog(`OTP CONSENT SIGNED: Scenario '${STATE.scenario}' executed via 0% Fee Direct EOP.`);
   renderPhone();
   renderScenarioBanner();
+}
+
+function renderHeroHud() {
+  const rows = runSim(STATE.scenario, STATE.budget, STATE.persona);
+  const last = rows[rows.length - 1];
+  const heights = [12, 16, 20, 24, 28, 32];
+  document.getElementById('heroHud').innerHTML = `
+    <div class="hud-bars">
+      ${heights.map((h, i) => `<div class="hud-bar" style="height:${h}px; opacity:${0.55 + i*0.09};"></div>`).join('')}
+    </div>
+    <div class="hud-meta">
+      <div class="t">Projected M${PERSONAS[STATE.persona].months} Corpus</div>
+      <div class="v">${fmt(last.total)}</div>
+      <div class="s">Target ${fmt(last.target)} · Principal Loss Risk 0.8%</div>
+    </div>
+  `;
 }
 
 function renderPhone() {
@@ -536,111 +881,97 @@ function renderPhone() {
   const isApproved = !!STATE.approvedScenarios[STATE.scenario];
 
   if (STATE.tab === 0) {
-    const safeDebtFV = (() => {
-      let b = p.saved; for (let i=1; i<=p.months; i++) b = (b + p.monthly) * (1 + mf(0.07)); return Math.round(b);
-    })();
+    const safeDebtFV = (() => { let b = p.saved; for (let i=1;i<=p.months;i++) b=(b+p.monthly)*(1+mf(0.07)); return Math.round(b); })();
     const tgtFuture = Math.round(p.priceNow * Math.pow(1 + p.inflation/100, p.months/12));
     const gap = tgtFuture - safeDebtFV;
     body.innerHTML = `
-      <div class="card card-mint">
-        <div class="lbl">Voice / Hinglish Goal Parser (GR-1 NLP)</div>
-        <p style="font-size:12px; font-style:italic; margin:6px 0; color:#064e3b;">${p.voice}</p>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-sm ${STATE.persona==='aarav'?'btn-primary':'btn-outline'}" onclick="selectPersona('aarav')">Aarav (Bike)</button>
-          <button class="btn btn-sm ${STATE.persona==='riya'?'btn-primary':'btn-outline'}" onclick="selectPersona('riya')">Riya (Camera)</button>
-          <button class="btn btn-sm ${STATE.persona==='kabir'?'btn-primary':'btn-outline'}" onclick="selectPersona('kabir')">Kabir (Laptop)</button>
+      <div class="p-card mint">
+        <div class="lbl">GR-1 Voice / Hinglish Parser</div>
+        <p style="font-size:11.8px; font-style:italic; margin:5px 0;">${p.voice}</p>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button class="btn btn-sm ${STATE.persona==='aarav'?'btn-glow':'btn-glass'}" onclick="selectPersona('aarav')">Aarav</button>
+          <button class="btn btn-sm ${STATE.persona==='riya'?'btn-glow':'btn-glass'}" onclick="selectPersona('riya')">Riya</button>
+          <button class="btn btn-sm ${STATE.persona==='kabir'?'btn-glow':'btn-glass'}" onclick="selectPersona('kabir')">Kabir</button>
         </div>
       </div>
-      <div class="card">
-        <div class="lbl">Extracted Structured Parameters</div>
-        <div class="grid-2" style="gap:8px; margin-top:8px;">
+      <div class="p-card">
+        <div class="lbl">Extracted Structured Goal</div>
+        <div class="grid-2" style="gap:7px; margin-top:6px;">
           <div><div class="lbl">Goal</div><strong>${p.goal}</strong></div>
-          <div><div class="lbl">Timeline</div><strong>${p.months} Months</strong></div>
+          <div><div class="lbl">Horizon</div><strong>${p.months} Months</strong></div>
           <div><div class="lbl">Today Price</div><strong>${fmt(p.priceNow)}</strong></div>
-          <div><div class="lbl">With ${p.inflation}% Infl.</div><strong style="color:#dc2626;">${fmt(tgtFuture)}</strong></div>
+          <div><div class="lbl">+${p.inflation}% CPI</div><strong style="color:#c82333;">${fmt(tgtFuture)}</strong></div>
         </div>
       </div>
-      <div class="card ${gap > 0 ? 'card-amber' : 'card-mint'}">
-        <div class="lbl">Day-0 Zero-Equity Feasibility Check</div>
-        <div style="font-size:13px; margin-top:4px;">100% Debt (7%) at ${fmt(p.monthly)}/mo = <strong>${fmt(safeDebtFV)}</strong></div>
-        <div style="font-size:12px; margin-top:4px; color:#92400e;">
-          ${gap > 0 ? `<strong>Gap: -${fmt(gap)}.</strong> Cannot hit target with 0% equity unless adding ₹356/mo or taking controlled Glide Risk.` : `<strong>Feasible at 0% equity!</strong> Low-risk Debt+Savings locks target.`}
-        </div>
-        <button class="btn btn-primary" style="margin-top:10px;" onclick="switchTab(1)">Build Dynamic Glide Plan →</button>
+      <div class="p-card ${gap>0?'warn':'mint'}">
+        <div class="lbl">Day-0 Zero-Equity Feasibility</div>
+        <p style="font-size:12px; margin:4px 0;">100% Debt (7%) at ${fmt(p.monthly)}/mo = <strong>${fmt(safeDebtFV)}</strong></p>
+        <p style="font-size:11.3px; color:#78350f;">${gap>0 ? `Gap: <strong>−${fmt(gap)}</strong>. Needs +₹12/day or controlled Glide Risk.` : `Target achievable at 0% equity!`}</p>
+        <button class="btn btn-glow" style="margin-top:8px;" onclick="switchTab(1)">View Dynamic Plan →</button>
       </div>
     `;
   } else if (STATE.tab === 1) {
     body.innerHTML = `
-      <div class="card">
+      <div class="p-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div><div class="lbl">${p.goal} (${p.months}M)</div><div class="big-num">${fmt(last.total)}</div></div>
-          <span class="chip ${last.total >= last.target ? 'chip-green' : 'chip-amber'}">Target: ${fmt(last.target)}</span>
+          <div><div class="lbl">${p.goal} · Withdraw Anytime</div><div class="big-num">${fmt(last.total)}</div></div>
+          <span class="chip ${last.total>=last.target?'c-mint':'c-warn'}">Goal ${fmt(last.target)}</span>
         </div>
-        <div class="lbl" style="margin-top:10px;">Active Split at Month 12 (${m12.wEq}% Eq / ${m12.wDebt}% Debt / ${m12.wSav}% Sav)</div>
-        <div class="bar-track">
-          <div class="bar-eq" style="width:${m12.wEq}%"></div>
-          <div class="bar-debt" style="width:${m12.wDebt}%"></div>
-          <div class="bar-sav" style="width:${m12.wSav}%"></div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--g-slate);">
-          <span>🔵 Equity ${m12.wEq}%</span><span>🟢 Debt ${m12.wDebt}%</span><span>🟡 Savings ${m12.wSav}%</span>
-        </div>
+        <div class="lbl" style="margin-top:9px;">M12 Split (${m12.wEq}% Eq · ${m12.wDebt}% Debt · ${m12.wSav}% Sav)</div>
+        <div class="bar-track"><div class="bar-eq" style="width:${m12.wEq}%"></div><div class="bar-debt" style="width:${m12.wDebt}%"></div><div class="bar-sav" style="width:${m12.wSav}%"></div></div>
+        <div style="font-size:10.8px; color:var(--ink-muted);">0% Commission Direct Plans (Saved ~₹640 vs Regular)</div>
       </div>
-      <div class="card">
-        <div class="lbl">Direct Plan Fee Advantage vs MF Prime</div>
-        <p style="font-size:12px; margin-top:4px;">GoalPilot keeps your short-term funds in <strong>0% Commission Direct Plans</strong> (saving ~0.8% TER vs Regular plans), keeping 100% of Debt accrual intact.</p>
-      </div>
-      <div class="card card-amber">
-        <div class="lbl">Pending Moment-That-Matters Alert</div>
+      <div class="p-card warn">
+        <div class="lbl">Moment That Matters Triggered</div>
         <p style="font-size:12px; font-weight:700; margin:4px 0;">${scCopy.title}</p>
-        <button class="btn btn-primary" style="margin-top:6px;" onclick="switchTab(2)">Review & Approve Shift →</button>
+        <button class="btn btn-glow" style="margin-top:6px;" onclick="switchTab(2)">Review &amp; Approve Shift →</button>
       </div>
     `;
   } else if (STATE.tab === 2) {
-    const beforeEq = STATE.scenario === 'market_rally' ? 38 : STATE.scenario === 'market_dip' ? 10 : 35;
-    const afterEq = (STATE.scenario === 'market_rally' || STATE.scenario === 'income_raise') ? 0 : STATE.scenario === 'market_dip' ? 8 : beforeEq;
-    const afterDebt = afterEq === 0 ? 80 : 75;
-    const afterSav = 100 - afterEq - afterDebt;
+    const beforeEq = STATE.scenario==='market_rally'?38:STATE.scenario==='market_dip'?10:35;
+    const afterEq = (STATE.scenario==='market_rally'||STATE.scenario==='income_raise')?0:STATE.scenario==='market_dip'?8:beforeEq;
+    const afterDebt = afterEq===0?80:75;
+    const afterSav = 100-afterEq-afterDebt;
     body.innerHTML = `
-      <div class="card ${isApproved ? 'card-mint' : 'card-amber'}">
+      <div class="p-card ${isApproved?'mint':'warn'}">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="chip ${isApproved ? 'chip-green' : 'chip-amber'}">${isApproved ? '✓ CONSENT EXECUTED' : '⚠ ACTION REVIEW NEEDED'}</span>
-          <span style="font-size:11px; font-weight:700; color:var(--g-muted);">Direct EOP · ₹0 Exit Fee</span>
+          <span class="chip ${isApproved?'c-mint':'c-warn'}">${isApproved?'CONSENT EXECUTED':'ACTION REVIEW NEEDED'}</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--ink-muted);">Direct EOP · ₹0 Exit Fee</span>
         </div>
-        <h3 style="font-size:14.5px; margin-top:8px;">${scCopy.title}</h3>
-        <p style="font-size:12px; color:#334155; margin-top:6px;">${scCopy.desc}</p>
+        <h3 style="font-size:13.5px; margin-top:7px;">${scCopy.title}</h3>
+        <p style="font-size:11.5px; color:var(--ink-soft); margin-top:5px;">${scCopy.desc}</p>
       </div>
-      <div class="card">
-        <div class="lbl">Before vs Recommended Allocation</div>
-        <div style="margin-top:8px; font-size:11.5px;">
-          <div style="display:flex; justify-content:space-between;"><span>Current Mix</span><strong>${beforeEq}% Eq · ${90-beforeEq}% Debt · 10% Sav</strong></div>
+      <div class="p-card">
+        <div class="lbl">Before vs. Recommended Split</div>
+        <div style="margin-top:7px; font-size:11px;">
+          <div style="display:flex; justify-content:space-between;"><span>Current</span><strong>${beforeEq}% Eq · ${90-beforeEq}% Debt · 10% Sav</strong></div>
           <div class="bar-track"><div class="bar-eq" style="width:${beforeEq}%"></div><div class="bar-debt" style="width:${90-beforeEq}%"></div><div class="bar-sav" style="width:10%"></div></div>
-          <div style="display:flex; justify-content:space-between; margin-top:6px;"><span>Recommended</span><strong style="color:#00a87e;">${afterEq}% Eq · ${afterDebt}% Debt · ${afterSav}% Sav</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-top:5px;"><span>Recommended</span><strong style="color:#007a5e;">${afterEq}% Eq · ${afterDebt}% Debt · ${afterSav}% Sav</strong></div>
           <div class="bar-track"><div class="bar-eq" style="width:${afterEq}%"></div><div class="bar-debt" style="width:${afterDebt}%"></div><div class="bar-sav" style="width:${afterSav}%"></div></div>
         </div>
-        <div style="background:#f8fafc; padding:8px; border-radius:8px; font-size:11.5px; margin-top:8px;">
-          <strong>Trade-off:</strong> ${STATE.scenario === 'market_rally' ? 'Gives up extra equity upside, locks in ₹1,36,275 bike certainty (>99%).' : 'Protects Month 24 bike delivery date without panic selling.'}
+        <div style="background:rgba(15,23,42,0.04); padding:8px; border-radius:8px; font-size:11px; margin-top:7px;">
+          <strong>Trade-off:</strong> ${STATE.scenario==='market_rally'?'Forgoes extra equity upside; locks ₹1,36,275 bike certainty (99.9%).':'Protects Month-24 deadline without panic selling.'}
         </div>
-        <div style="display:grid; gap:8px; margin-top:10px;">
-          <button class="btn btn-primary" onclick="approveCurrentScenario()">${isApproved ? '✓ Approved & Scheduled' : scCopy.btn}</button>
-          <button class="btn btn-outline" onclick="addLog('User kept current plan on ' + STATE.scenario)">Keep Current Plan (Override)</button>
+        <div style="display:grid; gap:7px; margin-top:9px;">
+          <button class="btn btn-glow" onclick="approveCurrentScenario()">${isApproved?'✓ Approved & Scheduled':scCopy.btn}</button>
+          <button class="btn btn-glass" onclick="addLog('User held current split on '+STATE.scenario)">Hold Current Plan</button>
         </div>
       </div>
     `;
   } else {
     body.innerHTML = `
-      <div class="card">
-        <div class="lbl">Ask GoalPilot AI (Guardrailed Sandbox)</div>
-        <p style="font-size:11.5px; color:var(--g-muted); margin:4px 0 8px;">Try testing a safe query vs a risky finfluencer prompt:</p>
+      <div class="p-card">
+        <div class="lbl">Guardrailed AI Sandbox</div>
+        <p style="font-size:11px; color:var(--ink-muted); margin:4px 0 8px;">Test how AST math checks &amp; SEBI F&amp;O blocks respond:</p>
         <div style="display:grid; gap:6px;">
-          <button class="btn btn-outline btn-sm" style="text-align:left;" onclick="askAI('fno')">"Friend says put ₹40k in Nifty F&O to buy bike in 3 months!"</button>
-          <button class="btn btn-outline btn-sm" style="text-align:left;" onclick="askAI('smallcap')">"Why not 100% Small Cap MF? It gave 30% last year!"</button>
-          <button class="btn btn-outline btn-sm" style="text-align:left;" onclick="askAI('whydebt')">"Why move out of equity at Month 18 if market is down?"</button>
+          <button class="btn btn-glass btn-sm" style="text-align:left;" onclick="askAI('fno')">"Friend says put ₹40k in Nifty F&amp;O to double fast!"</button>
+          <button class="btn btn-glass btn-sm" style="text-align:left;" onclick="askAI('smallcap')">"Why not 100% Small Cap MF? It gave 30% last year!"</button>
+          <button class="btn btn-glass btn-sm" style="text-align:left;" onclick="askAI('whydebt')">"Why glide out of equity before Month 24?"</button>
         </div>
       </div>
-      <div class="card card-mint" id="aiReplyBox">
+      <div class="p-card mint" id="aiReplyBox">
         <div class="lbl">AI Guardrail Response</div>
-        <p style="font-size:12px; margin-top:6px;">Tap any question above to see how GoalPilot's Deterministic Math Engine + Vernacular Explainer responds safely.</p>
+        <p style="font-size:11.5px; margin-top:5px;">Tap a prompt above to inspect the deterministic verifier &amp; safety block.</p>
       </div>
     `;
   }
@@ -649,20 +980,20 @@ function renderPhone() {
 function askAI(q) {
   const box = document.getElementById('aiReplyBox');
   if (q === 'fno') {
-    box.className = 'card card-red';
-    box.innerHTML = `<div class="lbl" style="color:#991b1b;">⛔ GUARDRAIL BLOCKED · SEBIs F&O Risk Shield</div>
-      <p style="font-size:12px; margin-top:6px;"><strong>Blocked:</strong> GoalPilot cannot allocate goal savings to F&O. SEBI studies show <strong>88–91% of individual F&O traders lose money</strong>. Risking your ₹40,000 bike fund could wipe out 100% of your down payment.</p>`;
-    addLog('AI SAFETY TRIGGER: Blocked F&O request on 24M Bike Goal -> Cited SEBI 88-91% loss stat.');
+    box.className = 'p-card danger';
+    box.innerHTML = `<div class="lbl" style="color:#991b1b;">BLOCKED · SEBI F&amp;O Risk Shield</div>
+      <p style="font-size:11.5px; margin-top:5px;">GoalPilot blocks F&amp;O on 6–36m goals. SEBI studies show <strong>88–91% of individual F&amp;O traders lose money</strong>, risking your ₹40,000 bike fund.</p>`;
+    addLog('AI GUARDRAIL: Blocked F&O request -> cited SEBI 88-91% trader loss rate.');
   } else if (q === 'smallcap') {
-    box.className = 'card card-amber';
-    box.innerHTML = `<div class="lbl" style="color:#92400e;">⚠ RISK MISMATCH EXPLAINED</div>
-      <p style="font-size:12px; margin-top:6px;">Over 24 months, 100% Equity fails <strong>55.9% of Monte Carlo paths</strong> for ₹1.32L and risks dropping to <strong>₹95,326 (-₹36,974 shortfall)</strong>. Adding just ₹350/mo (₹12/day) on GoalPilot Glide gives 81.7% certainty with <1% principal risk.</p>`;
-    addLog('AI EXPLAINER: Verified 100% Equity vs Glide simulation numbers (0% math drift).');
+    box.className = 'p-card warn';
+    box.innerHTML = `<div class="lbl" style="color:#92400e;">RISK MISMATCH EXPLAINED</div>
+      <p style="font-size:11.5px; margin-top:5px;">100% Equity fails <strong>55.9% of 24M Monte Carlo paths</strong> and risks dropping to <strong>₹95,326 (−₹36,974 gap)</strong>. Plan B (+₹12/day) gives 81.7% target certainty with 0.8% loss risk.</p>`;
+    addLog('AI EXPLAINER: Returned verified Monte Carlo tail risk stats.');
   } else {
-    box.className = 'card card-mint';
-    box.innerHTML = `<div class="lbl">✓ GLIDE-PATH PROTECTION MATH</div>
-      <p style="font-size:12px; margin-top:6px;">We NEVER tell you to sell low during a crash! By Month 18, GoalPilot had already shifted 90% of your money to Debt/Savings beforehand—so a -15% market fall shrinks your total bike fund by only <strong>1.5% (₹1,600)</strong>.</p>`;
-    addLog('AI EXPLAINER: Explained pre-emptive glide de-risking at Month 18.');
+    box.className = 'p-card mint';
+    box.innerHTML = `<div class="lbl">GLIDE-PATH PROTECTION</div>
+      <p style="font-size:11.5px; margin-top:5px;">De-risking early to 0% Equity by Month 19 shields your purchase cash from last-minute −15% to −25% market drawdowns.</p>`;
+    addLog('AI EXPLAINER: Explained pre-emptive M19 capital-lock rule.');
   }
 }
 
@@ -672,18 +1003,18 @@ function renderScenarioBanner() {
   const diff = last.total - last.target;
   const copy = SCENARIO_COPY[STATE.scenario][STATE.lang];
   const el = document.getElementById('scenarioBanner');
-  el.className = diff >= 0 ? 'card card-mint' : 'card card-amber';
+  el.className = diff >= 0 ? 'p-card mint' : 'p-card warn';
   el.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <div>
-        <div class="lbl">Active Scenario Decision · ${copy.action}</div>
-        <strong style="font-size:14px;">${copy.title}</strong>
-        <p style="font-size:12px; color:#334155; margin-top:3px;">${copy.desc}</p>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div style="flex:1; min-width:240px;">
+        <div class="lbl">Active Decision · ${copy.action}</div>
+        <strong style="font-size:13.5px;">${copy.title}</strong>
+        <p style="font-size:11.5px; color:var(--ink-soft); margin-top:3px;">${copy.desc}</p>
       </div>
       <div style="text-align:right;">
         <div class="lbl">Month 24 Projected</div>
-        <div style="font-size:20px; font-weight:800; color:${diff>=0?'#065f46':'#92400e'};">${fmt(last.total)}</div>
-        <div style="font-size:11px; font-weight:700;">vs Target ${fmt(last.target)} (${diff>=0?'+':''}${fmt(diff)})</div>
+        <div style="font-size:20px; font-weight:800; color:${diff>=0?'#007a5e':'#92400e'};">${fmt(last.total)}</div>
+        <div style="font-size:11px; font-weight:700;">vs. ${fmt(last.target)} (${diff>=0?'+':''}${fmt(diff)})</div>
       </div>
     </div>
   `;
@@ -691,53 +1022,47 @@ function renderScenarioBanner() {
 
 function renderCharts() {
   const rows = runSim(STATE.scenario, STATE.budget, 'aarav');
-  // 1. Line Chart: Portfolio vs Target
   const svg1 = document.getElementById('glideChart');
   const maxY = Math.max(155000, ...rows.map(r => Math.max(r.total, r.target)));
   const minY = 30000;
-  const px = m => 48 + (m / 24) * 392;
-  const py = v => 190 - ((v - minY) / (maxY - minY)) * 165;
+  const px = m => 46 + (m / 24) * 394;
+  const py = v => 184 - ((v - minY) / (maxY - minY)) * 156;
   const portPath = rows.map((r, i) => `${i===0?'M':'L'}${px(r.m).toFixed(1)},${py(r.total).toFixed(1)}`).join(' ');
   const tgtPath = rows.map((r, i) => `${i===0?'M':'L'}${px(r.m).toFixed(1)},${py(r.target).toFixed(1)}`).join(' ');
   svg1.innerHTML = `
-    <line x1="48" y1="25" x2="48" y2="190" stroke="#cbd5e1"/>
-    <line x1="48" y1="190" x2="440" y2="190" stroke="#cbd5e1"/>
-    ${[40000, 80000, 120000, 150000].map(v => `<line x1="48" y1="${py(v)}" x2="440" y2="${py(v)}" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="43" y="${py(v)+4}" text-anchor="end" font-size="9.5" fill="#64748b">₹${Math.round(v/1000)}k</text>`).join('')}
-    ${[0,6,12,18,24].map(m => `<text x="${px(m)}" y="206" text-anchor="middle" font-size="9.5" fill="#64748b">M${m}</text>`).join('')}
-    <path d="${tgtPath}" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
-    <path d="${portPath}" fill="none" stroke="#00a87e" stroke-width="3"/>
-    <circle cx="${px(24)}" cy="${py(rows[24].total)}" r="4.5" fill="#00a87e"/>
-    <rect x="56" y="10" width="10" height="3" fill="#00a87e"/><text x="70" y="14" font-size="9.5" fill="#0f172a" font-weight="700">GoalPilot Corpus</text>
-    <rect x="175" y="10" width="10" height="2" fill="#dc2626"/><text x="189" y="14" font-size="9.5" fill="#dc2626" font-weight="700">Inflation-Adjusted Bike Cost</text>
+    <line x1="46" y1="24" x2="46" y2="184" stroke="rgba(15,23,42,0.18)"/>
+    <line x1="46" y1="184" x2="440" y2="184" stroke="rgba(15,23,42,0.18)"/>
+    ${[40000,80000,120000,150000].map(v => `<line x1="46" y1="${py(v)}" x2="440" y2="${py(v)}" stroke="rgba(15,23,42,0.08)" stroke-dasharray="3,3"/><text x="41" y="${py(v)+4}" text-anchor="end" font-size="9" fill="#5a7080">₹${Math.round(v/1000)}k</text>`).join('')}
+    ${[0,6,12,18,24].map(m => `<text x="${px(m)}" y="200" text-anchor="middle" font-size="9" fill="#5a7080">M${m}</text>`).join('')}
+    <path d="${tgtPath}" fill="none" stroke="#c82333" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <path d="${portPath}" fill="none" stroke="#009c7a" stroke-width="3"/>
+    <circle cx="${px(24)}" cy="${py(rows[24].total)}" r="4.5" fill="#00b88f"/>
+    <rect x="56" y="8" width="12" height="3" fill="#009c7a"/><text x="72" y="13" font-size="9" font-weight="700" fill="#111c26">GoalPilot Corpus</text>
+    <rect x="176" y="8" width="12" height="2" fill="#c82333"/><text x="192" y="13" font-size="9" font-weight="700" fill="#c82333">Bike Cost Target</text>
   `;
 
-  // 2. Stacked Asset Mix Chart
   const svg2 = document.getElementById('stackChart');
   const bars = rows.filter(r => r.m % 2 === 0).map(r => {
     const x = 44 + (r.m / 24) * 380;
-    const w = 20;
-    const hEq = (r.wEq / 100) * 155;
-    const hDebt = (r.wDebt / 100) * 155;
-    const hSav = (r.wSav / 100) * 155;
-    const ySav = 185 - hSav;
-    const yDebt = ySav - hDebt;
-    const yEq = yDebt - hEq;
+    const w = 19, hT = 148;
+    const hSav = (r.wSav/100)*hT, hDebt = (r.wDebt/100)*hT, hEq = (r.wEq/100)*hT;
+    const ySav = 182 - hSav, yDebt = ySav - hDebt, yEq = yDebt - hEq;
     return `
-      <rect x="${x}" y="${ySav}" width="${w}" height="${hSav}" fill="#f59e0b"/>
-      <rect x="${x}" y="${yDebt}" width="${w}" height="${hDebt}" fill="#00d09c"/>
-      <rect x="${x}" y="${yEq}" width="${w}" height="${hEq}" fill="#3b82f6"/>
-      <text x="${x+10}" y="202" text-anchor="middle" font-size="9" fill="#64748b">M${r.m}</text>
+      <rect x="${x}" y="${ySav}" width="${w}" height="${hSav}" fill="#94a3b8"/>
+      <rect x="${x}" y="${yDebt}" width="${w}" height="${hDebt}" fill="#00b88f"/>
+      <rect x="${x}" y="${yEq}" width="${w}" height="${hEq}" fill="#2563eb"/>
+      <text x="${x+9.5}" y="198" text-anchor="middle" font-size="8.8" fill="#5a7080">M${r.m}</text>
     `;
   }).join('');
   svg2.innerHTML = `
-    <line x1="40" y1="30" x2="40" y2="185" stroke="#cbd5e1"/>
-    <text x="34" y="34" text-anchor="end" font-size="9" fill="#64748b">100%</text>
-    <text x="34" y="110" text-anchor="end" font-size="9" fill="#64748b">50%</text>
-    <text x="34" y="185" text-anchor="end" font-size="9" fill="#64748b">0%</text>
+    <line x1="40" y1="34" x2="40" y2="182" stroke="rgba(15,23,42,0.18)"/>
+    <text x="34" y="38" text-anchor="end" font-size="8.8" fill="#5a7080">100%</text>
+    <text x="34" y="110" text-anchor="end" font-size="8.8" fill="#5a7080">50%</text>
+    <text x="34" y="182" text-anchor="end" font-size="8.8" fill="#5a7080">0%</text>
     ${bars}
-    <rect x="55" y="10" width="9" height="9" rx="2" fill="#3b82f6"/><text x="68" y="18" font-size="9.5" font-weight="700">Equity</text>
-    <rect x="125" y="10" width="9" height="9" rx="2" fill="#00d09c"/><text x="138" y="18" font-size="9.5" font-weight="700">Debt (7%)</text>
-    <rect x="210" y="10" width="9" height="9" rx="2" fill="#f59e0b"/><text x="223" y="18" font-size="9.5" font-weight="700">Savings (3%)</text>
+    <rect x="55" y="8" width="8" height="8" rx="2" fill="#2563eb"/><text x="67" y="15" font-size="9" font-weight="700" fill="#111c26">Equity</text>
+    <rect x="122" y="8" width="8" height="8" rx="2" fill="#00b88f"/><text x="134" y="15" font-size="9" font-weight="700" fill="#111c26">Debt (7%)</text>
+    <rect x="206" y="8" width="8" height="8" rx="2" fill="#94a3b8"/><text x="218" y="15" font-size="9" font-weight="700" fill="#111c26">Savings (3%)</text>
   `;
 }
 
@@ -748,15 +1073,16 @@ function renderAll() {
   const gap = last.total - last.target;
 
   document.getElementById('topKpis').innerHTML = `
-    <div class="kpi-box"><div class="lbl">Month 24 Projected Corpus</div><div class="val" style="color:${gap>=0?'#00a87e':'#d97706'}">${fmt(last.total)}</div><div class="sub">vs Bike Cost ${fmt(last.target)}</div></div>
-    <div class="kpi-box"><div class="lbl">Final 6M Equity Exposure</div><div class="val" style="color:#2563eb">${rows[20].wEq}%</div><div class="sub">Capital Locked Before Purchase</div></div>
-    <div class="kpi-box"><div class="lbl">Month 12 Checkpoint</div><div class="val">${fmt(m12.total)}</div><div class="sub">Split: ${m12.wEq}% Eq / ${m12.wDebt}% Debt / ${m12.wSav}% Sav</div></div>
+    <div class="kpi-tile"><div class="lbl">Month 24 Corpus</div><div class="val" style="color:${gap>=0?'#007a5e':'#b45309'}">${fmt(last.total)}</div><div class="sub">vs. Target ${fmt(last.target)}</div></div>
+    <div class="kpi-tile"><div class="lbl">Final 6M Equity</div><div class="val" style="color:#2563eb">${rows[20].wEq}%</div><div class="sub">Capital-Lock Zone</div></div>
+    <div class="kpi-tile"><div class="lbl">M12 Checkpoint</div><div class="val">${fmt(m12.total)}</div><div class="sub">${m12.wEq}% Eq / ${m12.wDebt}% Debt / ${m12.wSav}% Sav</div></div>
   `;
 
   document.getElementById('scenarioButtons').innerHTML = SCENARIOS.map(s =>
-    `<button class="sc-btn ${STATE.scenario === s.id ? 'active' : ''}" onclick="selectScenario('${s.id}')">${s.label}</button>`
+    `<button class="sc-btn ${STATE.scenario===s.id?'active':''}" onclick="selectScenario('${s.id}')">${s.label}</button>`
   ).join('');
 
+  renderHeroHud();
   renderScenarioBanner();
   renderCharts();
   renderPhone();
